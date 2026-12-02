@@ -1,0 +1,90 @@
+package arbol;
+
+import java.util.LinkedList;
+import java.util.Queue;
+
+public class Arbol<T> {
+    private NodoArbol<T> raiz;
+
+    public Arbol() {
+        this.raiz = null;
+    }
+
+    public void setRaiz(NodoArbol<T> raiz) {
+        this.raiz = raiz;
+    }
+
+    public NodoArbol<T> getRaiz() {
+        return raiz;
+    }
+
+    public boolean estaVacio() {
+        return raiz == null;
+    }
+
+    // Buscar un nodo por su dato (recorrido en profundidad)
+    public NodoArbol<T> buscar(T dato) {
+        return buscarRecursivo(raiz, dato);
+    }
+
+    private NodoArbol<T> buscarRecursivo(NodoArbol<T> actual, T dato) {
+        if (actual == null) return null;
+        if (actual.getDato().equals(dato)) return actual;
+
+        for (NodoArbol<T> hijo : actual.getHijos()) {
+            NodoArbol<T> encontrado = buscarRecursivo(hijo, dato);
+            if (encontrado != null) return encontrado;
+        }
+        return null;
+    }
+
+    // Calcular altura del árbol
+    public int altura() {
+        return alturaRecursiva(raiz);
+    }
+
+    private int alturaRecursiva(NodoArbol<T> nodo) {
+        if (nodo == null) return -1;
+        int maxAltura = -1;
+        for (NodoArbol<T> hijo : nodo.getHijos()) {
+            maxAltura = Math.max(maxAltura, alturaRecursiva(hijo));
+        }
+        return maxAltura + 1;
+    }
+
+    // Calcular nivel de un nodo
+    public int nivel(NodoArbol<T> nodo) {
+        int nivel = 0;
+        while (nodo.getPadre() != null) {
+            nivel++;
+            nodo = nodo.getPadre();
+        }
+        return nivel;
+    }
+
+    // Recorrido por niveles (BFS)
+    public void recorridoPorNiveles() {
+        if (raiz == null) return;
+        Queue<NodoArbol<T>> cola = new LinkedList<>();
+        cola.add(raiz);
+
+        while (!cola.isEmpty()) {
+            NodoArbol<T> actual = cola.poll();
+            System.out.println(actual.getDato());
+            cola.addAll(actual.getHijos());
+        }
+    }
+
+    // Recorrido en profundidad (preorden)
+    public void recorridoPreorden() {
+        recorridoPreordenRecursivo(raiz);
+    }
+
+    private void recorridoPreordenRecursivo(NodoArbol<T> nodo) {
+        if (nodo == null) return;
+        System.out.println(nodo.getDato());
+        for (NodoArbol<T> hijo : nodo.getHijos()) {
+            recorridoPreordenRecursivo(hijo);
+        }
+    }
+}
