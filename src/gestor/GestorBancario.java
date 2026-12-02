@@ -155,4 +155,44 @@ public class GestorBancario {
             grafo.agregarVertice(numero);
         }
     }
+
+    public void consultarHijos(String texto) {
+        NodoArbol<Object> nodo = buscarNodoPorTexto(texto);
+        if (nodo != null) {
+            arbol.consultarHijos(nodo);
+        } else {
+            System.out.println("No se encontró el elemento.");
+        }
+    }
+
+    public void consultarPadre(String texto) {
+        NodoArbol<Object> nodo = buscarNodoPorTexto(texto);
+        if (nodo != null) {
+            arbol.consultarPadre(nodo);
+        } else {
+            System.out.println("No se encontró el elemento.");
+        }
+    }
+
+    public void consultarNivel(String texto) {
+        NodoArbol<Object> nodo = buscarNodoPorTexto(texto);
+        if (nodo != null) {
+            System.out.println("Nivel: " + arbol.nivel(nodo));
+        } else {
+            System.out.println("No se encontró el elemento.");
+        }
+    }
+
+    public void mostrarAltura() {
+        System.out.println("Altura del árbol: " + arbol.altura());
+    }
+
+    public void eliminarElemento(String texto) {
+        NodoArbol<Object> nodo = buscarNodoPorTexto(texto);
+        if (nodo != null) {
+            arbol.eliminarNodo(nodo);
+        } else {
+            System.out.println("No se encontró el elemento.");
+        }
+    }
 }

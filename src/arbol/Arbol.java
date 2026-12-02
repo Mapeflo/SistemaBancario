@@ -98,4 +98,36 @@ public class Arbol<T> {
             mostrarJerarquiaRecursivo(hijo, nivel + 1);
         }
     }
+
+    public void consultarHijos(NodoArbol<T> nodo) {
+        if (nodo == null || nodo.getHijos().isEmpty()) {
+            System.out.println("El nodo no tiene hijos.");
+            return;
+        }
+        System.out.println("Hijos de " + nodo.getDato() + ":");
+        for (NodoArbol<T> hijo : nodo.getHijos()) {
+            System.out.println("  - " + hijo.getDato());
+        }
+    }
+
+    public void consultarPadre(NodoArbol<T> nodo) {
+        if (nodo == null || nodo.getPadre() == null) {
+            System.out.println("El nodo es la raíz o no existe.");
+            return;
+        }
+        System.out.println("Padre: " + nodo.getPadre().getDato());
+    }
+
+    public void eliminarNodo(NodoArbol<T> nodo) {
+        if (nodo == null || nodo.getPadre() == null) {
+            System.out.println("No se puede eliminar la raíz.");
+            return;
+        }
+        if (!nodo.getHijos().isEmpty()) {
+            System.out.println("No se puede eliminar un nodo que tiene hijos. Elimine primero los descendientes.");
+            return;
+        }
+        nodo.getPadre().eliminarHijo(nodo);
+        System.out.println("Nodo eliminado correctamente.");
+    }
 }

@@ -26,6 +26,11 @@ public class Main {
                 case 7 -> ejecutarDFS();
                 case 8 -> buscarCamino();
                 case 9 -> consultarVecinos();
+                case 10 -> consultarHijos();
+                case 11 -> consultarPadre();
+                case 12 -> consultarNivel();
+                case 13 -> gestor.mostrarAltura();
+                case 14 -> eliminarElemento();
                 case 0 -> System.out.println("Saliendo...");
                 default -> System.out.println("Opción inválida");
             }
@@ -43,6 +48,11 @@ public class Main {
         System.out.println("7. Ejecutar DFS (desde una cuenta)");
         System.out.println("8. Buscar camino entre dos cuentas");
         System.out.println("9. Consultar transferencias de una cuenta");
+        System.out.println("10. Consultar hijos de un elemento");
+        System.out.println("11. Consultar padre de un elemento");
+        System.out.println("12. Consultar nivel de un elemento");
+        System.out.println("13. Mostrar altura del árbol");
+        System.out.println("14. Eliminar elemento (sin hijos)");
         System.out.println("0. Salir");
         System.out.print("Seleccione una opción: ");
     }
@@ -128,5 +138,29 @@ public class Main {
         System.out.print("Número de cuenta: ");
         String cuenta = scanner.nextLine();
         System.out.println("Transferencias: " + gestor.getGrafo().obtenerVecinos(cuenta));
+    }
+
+    private static void consultarHijos() {
+        System.out.print("Ingrese parte del nombre o número: ");
+        String texto = scanner.nextLine();
+        gestor.consultarHijos(texto);
+    }
+
+    private static void consultarPadre() {
+        System.out.print("Ingrese parte del nombre o número: ");
+        String texto = scanner.nextLine();
+        gestor.consultarPadre(texto);
+    }
+
+    private static void consultarNivel() {
+        System.out.print("Ingrese parte del nombre o número: ");
+        String texto = scanner.nextLine();
+        gestor.consultarNivel(texto);
+    }
+
+    private static void eliminarElemento() {
+        System.out.print("Ingrese parte del nombre o número del elemento a eliminar: ");
+        String texto = scanner.nextLine();
+        gestor.eliminarElemento(texto);
     }
 }
