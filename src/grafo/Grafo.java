@@ -113,4 +113,12 @@ public class Grafo {
         }
         return null;
     }
+    public int gradoSalida(String cuenta) {
+        return obtenerVecinos(cuenta).size();
+    }
+
+    public boolean eliminarAristaPublica(String origen, String destino) {
+        if (!adyacencias.containsKey(origen)) return false;
+        return adyacencias.get(origen).removeIf(a -> a.getDestino().equals(destino));
+    }
 }

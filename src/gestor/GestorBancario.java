@@ -195,4 +195,50 @@ public class GestorBancario {
             System.out.println("No se encontró el elemento.");
         }
     }
+
+    public void modificarSaldo(String numeroCuenta, double nuevoSaldo) {
+        NodoArbol<Object> nodo = buscarCuenta(numeroCuenta);
+        if (nodo != null && nodo.getDato() instanceof Cuenta cuenta) {
+            cuenta.setSaldo(nuevoSaldo);
+            System.out.println("Saldo actualizado.");
+        } else {
+            System.out.println("Cuenta no encontrada.");
+        }
+    }
+
+    private NodoArbol<Object> buscarCuenta(String numero) {
+        return buscarCuentaRecursivo(arbol.getRaiz(), numero);
+    }
+
+    private NodoArbol<Object> buscarCuentaRecursivo(NodoArbol<Object> nodo, String numero) {
+        if (nodo == null) return null;
+        if (nodo.getDato() instanceof Cuenta c && c.getNumero().equals(numero)) {
+            return nodo;
+        }
+        for (NodoArbol<Object> hijo : nodo.getHijos()) {
+            NodoArbol<Object> encontrado = buscarCuentaRecursivo(hijo, numero);
+            if (encontrado != null) return encontrado;
+        }
+        return null;
+    }
+
+    public void verificarConexion(String origen, String destino) {
+        if (grafo.existeConexion(origen, destino)) {
+            System.out.println("Sí existe transferencia directa de " + origen + " a " + destino);
+        } else {
+            System.out.println("No existe transferencia directa.");
+        }
+    }
+
+    public void consultarGrado(String cuenta) {
+        System.out.println("Grado de salida de " + cuenta + ": " + grafo.gradoSalida(cuenta));
+    }
+
+    public void eliminarTransferencia(String origen, String destino) {
+        if (grafo.eliminarAristaPublica(origen, destino)) {
+            System.out.println("Transferencia eliminada.");
+        } else {
+            System.out.println("No se encontró la transferencia.");
+        }
+    }
 }

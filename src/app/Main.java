@@ -31,6 +31,10 @@ public class Main {
                 case 12 -> consultarNivel();
                 case 13 -> gestor.mostrarAltura();
                 case 14 -> eliminarElemento();
+                case 15 -> modificarSaldo();
+                case 16 -> verificarConexion();
+                case 17 -> consultarGrado();
+                case 18 -> eliminarTransferencia();
                 case 0 -> System.out.println("Saliendo...");
                 default -> System.out.println("Opción inválida");
             }
@@ -53,6 +57,10 @@ public class Main {
         System.out.println("12. Consultar nivel de un elemento");
         System.out.println("13. Mostrar altura del árbol");
         System.out.println("14. Eliminar elemento (sin hijos)");
+        System.out.println("15. Modificar saldo de una cuenta");
+        System.out.println("16. Verificar conexión directa");
+        System.out.println("17. Consultar grado de una cuenta");
+        System.out.println("18. Eliminar transferencia");
         System.out.println("0. Salir");
         System.out.print("Seleccione una opción: ");
     }
@@ -162,5 +170,36 @@ public class Main {
         System.out.print("Ingrese parte del nombre o número del elemento a eliminar: ");
         String texto = scanner.nextLine();
         gestor.eliminarElemento(texto);
+    }
+
+    private static void modificarSaldo() {
+        System.out.print("Número de cuenta: ");
+        String numero = scanner.nextLine();
+        System.out.print("Nuevo saldo: ");
+        double saldo = scanner.nextDouble();
+        scanner.nextLine();
+        gestor.modificarSaldo(numero, saldo);
+    }
+
+    private static void verificarConexion() {
+        System.out.print("Cuenta origen: ");
+        String origen = scanner.nextLine();
+        System.out.print("Cuenta destino: ");
+        String destino = scanner.nextLine();
+        gestor.verificarConexion(origen, destino);
+    }
+
+    private static void consultarGrado() {
+        System.out.print("Número de cuenta: ");
+        String cuenta = scanner.nextLine();
+        gestor.consultarGrado(cuenta);
+    }
+
+    private static void eliminarTransferencia() {
+        System.out.print("Cuenta origen: ");
+        String origen = scanner.nextLine();
+        System.out.print("Cuenta destino: ");
+        String destino = scanner.nextLine();
+        gestor.eliminarTransferencia(origen, destino);
     }
 }
