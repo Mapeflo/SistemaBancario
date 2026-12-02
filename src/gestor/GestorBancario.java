@@ -31,7 +31,50 @@ public class GestorBancario {
         raiz.agregarHijo(personales);
         raiz.agregarHijo(empresariales);
 
-        // Luego se cargaran más datos de ejemplo
+        // Clientes Personales
+        registrarClienteInterno("1001", "Ana García", TipoCliente.PERSONAL);
+        registrarClienteInterno("1002", "Carlos Pérez", TipoCliente.PERSONAL);
+        registrarClienteInterno("1003", "Laura Martínez", TipoCliente.PERSONAL);
+        registrarClienteInterno("1004", "Miguel Torres", TipoCliente.PERSONAL);
+
+        // Clientes Empresariales
+        registrarClienteInterno("2001", "Tech Solutions SAS", TipoCliente.EMPRESARIAL);
+        registrarClienteInterno("2002", "Comercial del Norte", TipoCliente.EMPRESARIAL);
+        registrarClienteInterno("2003", "Inversiones ABC", TipoCliente.EMPRESARIAL);
+
+        // Cuentas (ejemplos)
+        registrarCuentaInterna("AH-001", TipoProducto.AHORROS, 2500000, "1001");
+        registrarCuentaInterna("CC-001", TipoProducto.CORRIENTE, 1800000, "1001");
+        registrarCuentaInterna("AH-002", TipoProducto.AHORROS, 3200000, "1002");
+        registrarCuentaInterna("CC-002", TipoProducto.CORRIENTE, 950000, "1003");
+        registrarCuentaInterna("CR-001", TipoProducto.CREDITO, 5000000, "1004");
+        registrarCuentaInterna("CCE-001", TipoProducto.CORRIENTE, 15000000, "2001");
+        registrarCuentaInterna("INV-001", TipoProducto.INVERSION, 8000000, "2002");
+        registrarCuentaInterna("CCE-002", TipoProducto.CORRIENTE, 12000000, "2003");
+        registrarCuentaInterna("AH-003", TipoProducto.AHORROS, 4100000, "1002");
+        registrarCuentaInterna("CC-003", TipoProducto.CORRIENTE, 2200000, "1004");
+        registrarCuentaInterna("CR-002", TipoProducto.CREDITO, 3000000, "1003");
+        registrarCuentaInterna("INV-002", TipoProducto.INVERSION, 6500000, "2001");
+
+        // Transferencias de ejemplo (grafo)
+        registrarTransferencia("AH-001", "CC-001", 150000);
+        registrarTransferencia("CC-001", "AH-002", 80000);
+        registrarTransferencia("AH-002", "CC-002", 200000);
+        registrarTransferencia("CCE-001", "INV-001", 500000);
+        registrarTransferencia("INV-001", "CCE-002", 300000);
+        registrarTransferencia("CC-002", "CR-001", 100000);
+        registrarTransferencia("AH-003", "CC-003", 250000);
+        registrarTransferencia("CC-003", "CR-002", 75000);
+        registrarTransferencia("CR-001", "AH-001", 120000);
+        registrarTransferencia("CCE-002", "CCE-001", 400000);
+        registrarTransferencia("AH-001", "AH-002", 90000);
+        registrarTransferencia("CC-001", "CC-003", 110000);
+        registrarTransferencia("INV-002", "CCE-001", 600000);
+        registrarTransferencia("CR-002", "AH-003", 180000);
+        registrarTransferencia("CC-002", "AH-001", 95000);
+        registrarTransferencia("CCE-001", "CC-001", 350000);
+        registrarTransferencia("AH-002", "INV-001", 220000);
+        registrarTransferencia("CC-003", "CCE-002", 140000);
     }
 
     public void registrarCliente(String documento, String nombre, TipoCliente tipo) {
@@ -93,4 +136,23 @@ public class GestorBancario {
 
     public Arbol<Object> getArbol() { return arbol; }
     public Grafo getGrafo() { return grafo; }
+
+    private void registrarClienteInterno(String documento, String nombre, TipoCliente tipo) {
+        Cliente cliente = new Cliente(documento, nombre, tipo);
+        NodoArbol<Object> nodoTipo = (tipo == TipoCliente.PERSONAL)
+                ? buscarNodoPorTexto("Clientes Personales")
+                : buscarNodoPorTexto("Clientes Empresariales");
+        if (nodoTipo != null) {
+            nodoTipo.agregarHijo(new NodoArbol<>(cliente));
+        }
+    }
+
+    private void registrarCuentaInterna(String numero, TipoProducto tipo, double saldo, String documentoCliente) {
+        Cuenta cuenta = new Cuenta(numero, tipo, saldo, documentoCliente);
+        NodoArbol<Object> nodoCliente = buscarCliente(documentoCliente);
+        if (nodoCliente != null) {
+            nodoCliente.agregarHijo(new NodoArbol<>(cuenta));
+            grafo.agregarVertice(numero);
+        }
+    }
 }
