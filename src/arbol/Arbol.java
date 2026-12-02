@@ -87,4 +87,15 @@ public class Arbol<T> {
             recorridoPreordenRecursivo(hijo);
         }
     }
+    public void mostrarJerarquia() {
+        mostrarJerarquiaRecursivo(raiz, 0);
+    }
+
+    private void mostrarJerarquiaRecursivo(NodoArbol<T> nodo, int nivel) {
+        if (nodo == null) return;
+        System.out.println("  ".repeat(nivel) + "└── " + nodo.getDato());
+        for (NodoArbol<T> hijo : nodo.getHijos()) {
+            mostrarJerarquiaRecursivo(hijo, nivel + 1);
+        }
+    }
 }

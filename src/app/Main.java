@@ -89,7 +89,7 @@ public class Main {
 
     private static void mostrarJerarquia() {
         System.out.println("\n=== JERARQUÍA DEL BANCO ===");
-        gestor.getArbol().recorridoPreorden();
+        gestor.getArbol().mostrarJerarquia();
     }
 
     private static void mostrarRecorridosArbol() {
